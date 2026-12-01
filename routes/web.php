@@ -1,6 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\MataKuliahController;
+use App\Http\Controllers\BarangController;
+
+
+
 
 // Profil
 Route::get('/profil', function () {
@@ -60,8 +67,6 @@ Route::redirect('/beranda', '/'); // Dieksekusi bila tidak ada route yang cocok 
 
 
 
-use App\Http\Controllers\MahasiswaController;
-
 Route::get('/profil', [MahasiswaController::class, 'profil'])
     ->name('mahasiswa.profil');
 
@@ -73,10 +78,6 @@ Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])
 
 
 
-
-    
-
-use App\Http\Controllers\JurusanController;
 
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
@@ -93,8 +94,27 @@ Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
 
 
 
-use App\Http\Controllers\MataKuliahController;
-
 Route::resource('mata-kuliah', MataKuliahController::class)
     ->only(['index', 'create', 'store', 'show']);
 
+
+
+
+Route::get('/barang', [BarangController::class, 'index'])
+    ->name('barang.index');
+
+Route::get('/barang/create', [BarangController::class, 'create'])
+    ->name('barang.create');
+
+Route::post('/barang', [BarangController::class, 'store'])
+    ->name('barang.store');
+
+
+Route::get('/jurusan', [JurusanController::class, 'index'])
+    ->name('jurusan.index');
+
+Route::get('/jurusan/{jurusan}/edit',[JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}',[JurusanController::class, 'update'])
+    ->name('jurusan.update');
