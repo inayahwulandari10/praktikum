@@ -5,6 +5,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\PeminjamanController;
 
 
 
@@ -118,3 +119,16 @@ Route::get('/jurusan/{jurusan}/edit',[JurusanController::class, 'edit'])
 
 Route::put('/jurusan/{jurusan}',[JurusanController::class, 'update'])
     ->name('jurusan.update');
+
+
+
+//peminjaman
+Route::get('/', fn() => redirect('/inner'));
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
